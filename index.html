@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOMA Neuromodulação — Relatórios de Performance</title>
+<link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAFAFA;
+    --surface: #FFFFFF;
+    --surface-alt: #F5F5F7;
+    --text-primary: #1D1D1F;
+    --text-secondary: #6E6E73;
+    --text-tertiary: #86868B;
+    --accent: #0071E3;
+    --accent-light: #EBF5FF;
+    --green: #34C759;
+    --green-bg: #E8FAF0;
+    --orange: #FF9500;
+    --orange-bg: #FFF4E6;
+    --red: #FF3B30;
+    --red-bg: #FFEBEB;
+    --purple: #AF52DE;
+    --purple-bg: #F5EAFF;
+    --border: #E5E5EA;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.06);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,0.08);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --radius-xs: 8px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(250,250,250,0.72);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1120px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 32px;
+  }
+  .logo-text { font-weight: 700; font-size: 18px; letter-spacing: -0.5px; }
+  .logo-text span { color: var(--accent); }
+  .nav-links { display: flex; gap: 8px; }
+  .nav-links button {
+    background: none; border: none; cursor: pointer;
+    font-family: inherit; font-size: 13px; font-weight: 500;
+    color: var(--text-secondary);
+    padding: 8px 16px; border-radius: 99px;
+    transition: all 0.25s ease;
+  }
+  .nav-links button:hover, .nav-links button.active {
+    background: var(--text-primary); color: #fff;
+  }
+
+  /* ── PAGES ── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 120px 32px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(0,113,227,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent-light); color: var(--accent);
+    font-size: 12px; font-weight: 600; letter-spacing: 0.5px;
+    padding: 6px 14px; border-radius: 99px;
+    margin-bottom: 24px; text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'Instrument Sans', 'DM Sans', sans-serif;
+    font-size: clamp(42px, 6vw, 72px);
+    font-weight: 700;
+    letter-spacing: -2px;
+    line-height: 1.05;
+    max-width: 700px; margin: 0 auto 20px;
+  }
+  .hero h1 .gradient {
+    background: linear-gradient(135deg, var(--accent), #5856D6);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    font-size: 18px; color: var(--text-secondary);
+    max-width: 480px; margin: 0 auto 40px;
+    line-height: 1.6;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--text-primary); color: #fff;
+    font-family: inherit; font-size: 15px; font-weight: 600;
+    padding: 14px 28px; border-radius: 99px; border: none;
+    cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .hero-cta:hover { transform: translateY(-1px); box-shadow: var(--shadow-lg); }
+
+  .hero-services {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    justify-content: center;
+    max-width: 600px; margin: 48px auto 0;
+  }
+  .hero-services .chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 8px 16px; border-radius: 99px;
+    font-size: 13px; color: var(--text-secondary); font-weight: 500;
+  }
+
+  /* ── METRICS SECTION ── */
+  .section { padding: 80px 32px; max-width: 1120px; margin: 0 auto; }
+  .section-label {
+    font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Instrument Sans', 'DM Sans', sans-serif;
+    font-size: 32px; font-weight: 700; letter-spacing: -1px;
+    margin-bottom: 8px;
+  }
+  .section-sub {
+    font-size: 15px; color: var(--text-secondary); margin-bottom: 40px;
+    max-width: 560px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 0.3s;
+  }
+  .card:hover { box-shadow: var(--shadow-md); }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px; margin-bottom: 24px;
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 22px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .kpi-card::after {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  }
+  .kpi-card.blue::after { background: var(--accent); }
+  .kpi-card.green::after { background: var(--green); }
+  .kpi-card.orange::after { background: var(--orange); }
+  .kpi-card.purple::after { background: var(--purple); }
+  .kpi-card.red::after { background: var(--red); }
+
+  .kpi-label {
+    font-size: 12px; font-weight: 500; color: var(--text-tertiary);
+    text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;
+  }
+  .kpi-value {
+    font-family: 'Instrument Sans', 'DM Sans', sans-serif;
+    font-size: 28px; font-weight: 700; letter-spacing: -1px;
+    line-height: 1.1;
+  }
+  .kpi-sub {
+    font-size: 12px; color: var(--text-tertiary); margin-top: 6px;
+  }
+  .kpi-badge {
+    display: inline-flex; align-items: center; gap: 3px;
+    font-size: 11px; font-weight: 600; padding: 3px 8px;
+    border-radius: 99px; margin-top: 8px;
+  }
+  .kpi-badge.up { background: var(--green-bg); color: #1B873B; }
+  .kpi-badge.down { background: var(--red-bg); color: var(--red); }
+  .kpi-badge.neutral { background: var(--orange-bg); color: #B36800; }
+
+  /* ── TABLE ── */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-top: 16px;
+  }
+  table {
+    width: 100%; border-collapse: collapse;
+    font-size: 13px;
+  }
+  thead { background: var(--surface-alt); }
+  th {
+    text-align: left; padding: 12px 16px;
+    font-weight: 600; font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    color: var(--text-tertiary);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #F2F2F2;
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #FAFAFE; }
+  .status-active {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11px; font-weight: 600;
+    color: #1B873B; background: var(--green-bg);
+    padding: 3px 10px; border-radius: 99px;
+  }
+  .status-active::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--green); border-radius: 50%;
+  }
+  .status-inactive {
+    display: inline-flex; font-size: 11px; font-weight: 500;
+    color: var(--text-tertiary); background: var(--surface-alt);
+    padding: 3px 10px; border-radius: 99px;
+  }
+
+  /* ── CHART ── */
+  .chart-container {
+    position: relative; margin-top: 16px;
+  }
+  .bar-chart {
+    display: flex; align-items: flex-end; gap: 12px;
+    height: 200px; padding: 0 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .bar-group {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; gap: 6px;
+  }
+  .bar {
+    width: 100%; max-width: 56px;
+    border-radius: 6px 6px 0 0;
+    transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+    min-height: 4px;
+  }
+  .bar.primary { background: linear-gradient(180deg, var(--accent), #4DA3FF); }
+  .bar.secondary { background: linear-gradient(180deg, var(--purple), #C88AFF); }
+  .bar-label {
+    font-size: 10px; color: var(--text-tertiary);
+    font-weight: 500; margin-top: 8px;
+    text-align: center;
+  }
+  .bar-val {
+    font-size: 10px; font-weight: 600; color: var(--text-secondary);
+  }
+
+  /* ── DONUT ── */
+  .donut-section {
+    display: flex; align-items: center; gap: 40px;
+    margin-top: 16px;
+  }
+  .donut-svg { flex-shrink: 0; }
+  .donut-legend { display: flex; flex-direction: column; gap: 12px; }
+  .legend-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px;
+  }
+  .legend-dot {
+    width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+  }
+  .legend-val { font-weight: 600; margin-left: auto; }
+
+  /* ── STUDY TAB ── */
+  .insight-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .insight-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 24px;
+  }
+  .insight-card h4 {
+    font-size: 14px; font-weight: 600; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .insight-card p {
+    font-size: 13px; color: var(--text-secondary); line-height: 1.6;
+  }
+
+  .comparison-row {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px; margin-top: 16px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center; padding: 40px 32px;
+    font-size: 12px; color: var(--text-tertiary);
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── SCROLL ── */
+  .fade-in {
+    opacity: 0; transform: translateY(16px);
+    animation: fadeUp 0.6s ease forwards;
+  }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+  .delay-4 { animation-delay: 0.4s; }
+
+  .divider {
+    height: 1px; background: var(--border);
+    margin: 56px 0;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .nav-inner { padding: 12px 20px; }
+    .section { padding: 48px 20px; }
+    .kpi-grid { grid-template-columns: 1fr 1fr; }
+    .donut-section { flex-direction: column; }
+    .comparison-row { grid-template-columns: 1fr; }
+    .hero { padding: 100px 20px 60px; }
+    .hero h1 { font-size: 36px; }
+  }
+  @media (max-width: 480px) {
+    .kpi-grid { grid-template-columns: 1fr; }
+    .nav-links button { font-size: 11px; padding: 6px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo-text">SOMA<span>NEURO</span></div>
+    <div class="nav-links">
+      <button class="active" onclick="showPage('home')">Início</button>
+      <button onclick="showPage('march')">Março 2026</button>
+      <button onclick="showPage('april')">Abril 2026</button>
+      <button onclick="showPage('study')">Estudo de Mercado</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════ HOME PAGE ═══════════════ -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div>
+      <div class="hero-badge fade-in">🧠 Pioneiros em Neuromodulação</div>
+      <h1 class="fade-in delay-1">
+        Soma<br><span class="gradient">Neuromodulação</span>
+      </h1>
+      <p class="fade-in delay-2">
+        Relatórios de performance de tráfego pago e estudo de mercado. Uberlândia, MG.
+      </p>
+      <button class="hero-cta fade-in delay-3" onclick="showPage('march')">
+        Ver Relatórios
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3l5 5-5 5"/></svg>
+      </button>
+      <div class="hero-services fade-in delay-4">
+        <span class="chip">Depressão</span>
+        <span class="chip">Dor Crônica</span>
+        <span class="chip">Fibromialgia</span>
+        <span class="chip">Reabilitação Neurológica</span>
+        <span class="chip">AVC</span>
+        <span class="chip">Parkinson</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════ MARCH REPORT ═══════════════ -->
+<div id="page-march" class="page">
+  <section class="section" style="padding-top:120px;">
+    <div class="section-label fade-in">Relatório Mensal</div>
+    <h2 class="section-title fade-in delay-1">Março 2026</h2>
+    <p class="section-sub fade-in delay-2">Período: 01/03 a 31/03/2026 · Orçamento total: R$ 1.239,00</p>
+
+    <!-- KPIs -->
+    <div class="kpi-grid fade-in delay-2">
+      <div class="kpi-card blue">
+        <div class="kpi-label">Investimento Total</div>
+        <div class="kpi-value">R$ 1.239,00</div>
+        <div class="kpi-sub">Orçamento utilizado: R$ 1.405,14</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-label">Alcance Total</div>
+        <div class="kpi-value">46.509</div>
+        <div class="kpi-sub">Pessoas únicas impactadas</div>
+      </div>
+      <div class="kpi-card purple">
+        <div class="kpi-label">Impressões</div>
+        <div class="kpi-value">71.183</div>
+        <div class="kpi-sub">Exibições dos anúncios</div>
+      </div>
+      <div class="kpi-card orange">
+        <div class="kpi-label">Conversões WhatsApp</div>
+        <div class="kpi-value">61</div>
+        <div class="kpi-sub">Conversas iniciadas via Wpp</div>
+        <div class="kpi-badge up">Custo/conv: R$ 13,00</div>
+      </div>
+    </div>
+
+    <div class="kpi-grid fade-in delay-3">
+      <div class="kpi-card blue">
+        <div class="kpi-label">Visitas ao Perfil</div>
+        <div class="kpi-value">1.778</div>
+        <div class="kpi-sub">Via campanha de tráfego</div>
+        <div class="kpi-badge up">Custo: R$ 0,34/visita</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-label">Cliques no Link</div>
+        <div class="kpi-value">2.107</div>
+        <div class="kpi-sub">Total entre campanhas ativas</div>
+      </div>
+      <div class="kpi-card purple">
+        <div class="kpi-label">CTR Médio (link)</div>
+        <div class="kpi-value">2,60%</div>
+        <div class="kpi-sub">Taxa de clique geral</div>
+        <div class="kpi-badge up">Acima da média do setor</div>
+      </div>
+      <div class="kpi-card orange">
+        <div class="kpi-label">CPM Médio</div>
+        <div class="kpi-value">R$ 21,22</div>
+        <div class="kpi-sub">Custo por mil impressões</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Campaign Breakdown -->
+    <h3 style="font-size:18px;font-weight:600;margin-bottom:16px;" class="fade-in">Detalhamento por Campanha Ativa</h3>
+    <div class="table-wrap fade-in delay-1">
+      <table>
+        <thead>
+          <tr>
+            <th>Campanha</th>
+            <th>Status</th>
+            <th>Objetivo</th>
+            <th>Investimento</th>
+            <th>Alcance</th>
+            <th>Impressões</th>
+            <th>Resultados</th>
+            <th>Custo/Result.</th>
+            <th>Cliques (link)</th>
+            <th>CPC</th>
+            <th>CTR</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:600;max-width:240px;white-space:normal;">Tráfego — Visitas ao Perfil</td>
+            <td><span class="status-active">Ativa</span></td>
+            <td>Visitas ao Perfil</td>
+            <td>R$ 612,05</td>
+            <td>34.163</td>
+            <td>43.088</td>
+            <td>1.778</td>
+            <td>R$ 0,34</td>
+            <td>1.854</td>
+            <td>R$ 0,33</td>
+            <td>4,30%</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;max-width:240px;white-space:normal;">Conversão — WhatsApp Neuro</td>
+            <td><span class="status-active">Ativa</span></td>
+            <td>Conversão Wpp</td>
+            <td>R$ 793,09</td>
+            <td>12.346</td>
+            <td>28.095</td>
+            <td>61</td>
+            <td>R$ 13,00</td>
+            <td>253</td>
+            <td>R$ 3,13</td>
+            <td>0,90%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Distribution Chart -->
+    <h3 style="font-size:18px;font-weight:600;margin-bottom:8px;" class="fade-in">Distribuição do Investimento</h3>
+    <p style="font-size:13px;color:var(--text-secondary);margin-bottom:24px;" class="fade-in">Como o orçamento de R$ 1.239,00 foi alocado entre as campanhas.</p>
+
+    <div class="comparison-row fade-in delay-1">
+      <div class="card">
+        <div class="donut-section">
+          <svg class="donut-svg" width="160" height="160" viewBox="0 0 160 160">
+            <circle cx="80" cy="80" r="60" fill="none" stroke="#F2F2F2" stroke-width="20"/>
+            <circle cx="80" cy="80" r="60" fill="none" stroke="var(--accent)" stroke-width="20"
+              stroke-dasharray="166 211" stroke-dashoffset="0"
+              transform="rotate(-90 80 80)"
+              style="transition: stroke-dasharray 1s ease"/>
+            <circle cx="80" cy="80" r="60" fill="none" stroke="var(--purple)" stroke-width="20"
+              stroke-dasharray="211 166" stroke-dashoffset="-166"
+              transform="rotate(-90 80 80)"
+              style="transition: stroke-dasharray 1s ease"/>
+            <text x="80" y="76" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text-primary)">R$1.239</text>
+            <text x="80" y="94" text-anchor="middle" font-size="10" fill="var(--text-tertiary)">total</text>
+          </svg>
+          <div class="donut-legend">
+            <div class="legend-item">
+              <div class="legend-dot" style="background:var(--accent)"></div>
+              <span>Tráfego (Perfil)</span>
+              <span class="legend-val">R$ 612,05</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot" style="background:var(--purple)"></div>
+              <span>Conversão (Wpp)</span>
+              <span class="legend-val">R$ 793,09</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4 style="font-size:14px;font-weight:600;margin-bottom:16px;">Performance Comparativa</h4>
+        <div class="bar-chart">
+          <div class="bar-group">
+            <div class="bar-val">34.163</div>
+            <div class="bar primary" style="height:85%"></div>
+            <div class="bar-label">Alcance<br><span style="font-size:9px;color:var(--accent)">Tráfego</span></div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-val">12.346</div>
+            <div class="bar secondary" style="height:31%"></div>
+            <div class="bar-label">Alcance<br><span style="font-size:9px;color:var(--purple)">Conversão</span></div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-val">1.854</div>
+            <div class="bar primary" style="height:22%"></div>
+            <div class="bar-label">Cliques<br><span style="font-size:9px;color:var(--accent)">Tráfego</span></div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-val">253</div>
+            <div class="bar secondary" style="height:6%"></div>
+            <div class="bar-label">Cliques<br><span style="font-size:9px;color:var(--purple)">Conversão</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Analysis -->
+    <h3 style="font-size:18px;font-weight:600;margin-bottom:16px;" class="fade-in">Análise do Período</h3>
+    <div class="insight-grid fade-in delay-1">
+      <div class="insight-card">
+        <h4>📊 Visão Geral</h4>
+        <p>Em março, operamos com duas campanhas ativas simultâneas. A campanha de tráfego para visitas ao perfil consumiu 44% do orçamento e gerou um alcance expressivo de 34 mil pessoas, com um CPV (custo por visita) de apenas R$ 0,34. Já a campanha de conversão para WhatsApp ficou com 56% do budget e entregou 61 conversas iniciadas.</p>
+      </div>
+      <div class="insight-card">
+        <h4>💬 Conversão WhatsApp</h4>
+        <p>O custo por conversa iniciada ficou em R$ 13,00. Considerando que o ticket médio de procedimentos de neuromodulação costuma ser alto, esse custo de aquisição de lead qualificado é competitivo. O CTR de 0,90% na campanha de conversão indica que o público está responsivo, mas existe espaço para testes de criativo.</p>
+      </div>
+      <div class="insight-card">
+        <h4>👥 Construção de Audiência</h4>
+        <p>A campanha de tráfego com objetivo de visitas ao perfil alcançou um CTR de 4,30%, que é um número sólido. Isso significa que os criativos estão chamando atenção e o público está engajando. O CPM de R$ 14,20 nessa campanha é excelente para o segmento de saúde.</p>
+      </div>
+      <div class="insight-card">
+        <h4>🎯 Próximos Passos</h4>
+        <p>Para abril, sugerimos manter a estrutura atual e explorar remarketing para o público que já visitou o perfil. A base de 34 mil pessoas alcançadas em março é um ativo valioso para re-impactar com anúncios de conversão mais diretos.</p>
+      </div>
+    </div>
+
+  </section>
+</div>
+
+<!-- ═══════════════ APRIL REPORT ═══════════════ -->
+<div id="page-april" class="page">
+  <section class="section" style="padding-top:120px;">
+    <div class="section-label fade-in">Relatório Parcial</div>
+    <h2 class="section-title fade-in delay-1">Abril 2026 <span style="font-size:16px;color:var(--text-tertiary);font-weight:400;">(01 a 14/04)</span></h2>
+    <p class="section-sub fade-in delay-2">Primeiros 14 dias do mês · Investimento parcial: R$ 539,41</p>
+
+    <!-- KPIs -->
+    <div class="kpi-grid fade-in delay-2">
+      <div class="kpi-card blue">
+        <div class="kpi-label">Investimento (14 dias)</div>
+        <div class="kpi-value">R$ 539,41</div>
+        <div class="kpi-sub">4 campanhas receberam verba</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-label">Alcance Total</div>
+        <div class="kpi-value">26.948</div>
+        <div class="kpi-sub">Pessoas únicas impactadas</div>
+      </div>
+      <div class="kpi-card purple">
+        <div class="kpi-label">Impressões</div>
+        <div class="kpi-value">34.698</div>
+        <div class="kpi-sub">Exibições dos anúncios</div>
+      </div>
+      <div class="kpi-card orange">
+        <div class="kpi-label">Conversões WhatsApp</div>
+        <div class="kpi-value">25</div>
+        <div class="kpi-sub">Conversas iniciadas (Wpp)</div>
+        <div class="kpi-badge up">Custo/conv: R$ 9,33</div>
+      </div>
+    </div>
+
+    <div class="kpi-grid fade-in delay-3">
+      <div class="kpi-card blue">
+        <div class="kpi-label">Visitas ao Perfil</div>
+        <div class="kpi-value">865</div>
+        <div class="kpi-sub">Via campanha de tráfego</div>
+        <div class="kpi-badge up">Custo: R$ 0,34/visita</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-label">Cliques no Link</div>
+        <div class="kpi-value">968</div>
+        <div class="kpi-sub">Total entre todas campanhas</div>
+      </div>
+      <div class="kpi-card purple">
+        <div class="kpi-label">Campanhas Ativas</div>
+        <div class="kpi-value">4</div>
+        <div class="kpi-sub">Incluindo remarketing novo</div>
+        <div class="kpi-badge up">+2 vs março</div>
+      </div>
+      <div class="kpi-card orange">
+        <div class="kpi-label">CPM Médio</div>
+        <div class="kpi-value">R$ 15,55</div>
+        <div class="kpi-sub">Custo por mil impressões</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Campaign Table -->
+    <h3 style="font-size:18px;font-weight:600;margin-bottom:16px;" class="fade-in">Detalhamento por Campanha</h3>
+    <div class="table-wrap fade-in delay-1">
+      <table>
+        <thead>
+          <tr>
+            <th>Campanha</th>
+            <th>Status</th>
+            <th>Objetivo</th>
+            <th>Investimento</th>
+            <th>Alcance</th>
+            <th>Impressões</th>
+            <th>Resultados</th>
+            <th>Custo/Result.</th>
+            <th>Cliques</th>
+            <th>CPC</th>
+            <th>CTR</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:600;max-width:220px;white-space:normal;">Tráfego — Visitas ao Perfil</td>
+            <td><span class="status-active">Ativa</span></td>
+            <td>Visitas Perfil</td>
+            <td>R$ 292,35</td>
+            <td>22.247</td>
+            <td>26.163</td>
+            <td>865</td>
+            <td>R$ 0,34</td>
+            <td>891</td>
+            <td>R$ 0,33</td>
+            <td>3,41%</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;max-width:220px;white-space:normal;">Conversão — WhatsApp Neuro</td>
+            <td><span class="status-active">Ativa</span></td>
+            <td>Conversão Wpp</td>
+            <td>R$ 229,70</td>
+            <td>4.113</td>
+            <td>7.776</td>
+            <td>24</td>
+            <td>R$ 9,57</td>
+            <td>69</td>
+            <td>R$ 3,33</td>
+            <td>0,89%</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;max-width:220px;white-space:normal;">Remarketing — Uberlândia Wpp</td>
+            <td><span class="status-inactive">Encerrada</span></td>
+            <td>Remarketing</td>
+            <td>R$ 13,85</td>
+            <td>450</td>
+            <td>582</td>
+            <td>—</td>
+            <td>—</td>
+            <td>4</td>
+            <td>R$ 3,46</td>
+            <td>0,69%</td>
+          </tr>
+          <tr>
+            <td style="font-weight:600;max-width:220px;white-space:normal;">Remarketing — Produtos Wpp (nova)</td>
+            <td><span class="status-active">Ativa</span></td>
+            <td>Conversão Wpp</td>
+            <td>R$ 3,51</td>
+            <td>138</td>
+            <td>177</td>
+            <td>1</td>
+            <td>R$ 3,51</td>
+            <td>4</td>
+            <td>R$ 0,88</td>
+            <td>2,26%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Comparison Março vs Abril -->
+    <h3 style="font-size:18px;font-weight:600;margin-bottom:8px;" class="fade-in">Março vs Abril (ritmo proporcional)</h3>
+    <p style="font-size:13px;color:var(--text-secondary);margin-bottom:24px;" class="fade-in">Comparativo considerando que abril tem apenas 14 dias de dados. Projeção linear para 30 dias.</p>
+
+    <div class="comparison-row fade-in delay-1">
+      <div class="card">
+        <h4 style="font-size:14px;font-weight:600;margin-bottom:20px;">Comparativo de KPIs</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Métrica</th><th>Março (30d)</th><th>Abril (14d)</th><th>Projeção 30d</th><th>Tendência</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Investimento</td><td>R$ 1.239,00</td><td>R$ 539,41</td><td>R$ 1.155,88</td><td><span class="kpi-badge neutral">≈ similar</span></td></tr>
+              <tr><td>Alcance</td><td>46.509</td><td>26.948</td><td>57.746</td><td><span class="kpi-badge up">↑ 24%</span></td></tr>
+              <tr><td>Impressões</td><td>71.183</td><td>34.698</td><td>74.353</td><td><span class="kpi-badge up">↑ 4%</span></td></tr>
+              <tr><td>Conversões Wpp</td><td>61</td><td>25</td><td>53</td><td><span class="kpi-badge down">↓ 13%</span></td></tr>
+              <tr><td>Custo/Conversão</td><td>R$ 13,00</td><td>R$ 9,33</td><td>R$ 9,33</td><td><span class="kpi-badge up">↓ 28% custo</span></td></tr>
+              <tr><td>Visitas Perfil</td><td>1.778</td><td>865</td><td>1.854</td><td><span class="kpi-badge up">↑ 4%</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4 style="font-size:14px;font-weight:600;margin-bottom:16px;">Investimento por Campanha</h4>
+        <div class="bar-chart" style="height:180px;">
+          <div class="bar-group">
+            <div class="bar-val">R$612</div>
+            <div class="bar primary" style="height:77%"></div>
+            <div class="bar-label">Tráfego<br><span style="font-size:9px;color:var(--text-tertiary)">Março</span></div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-val">R$292</div>
+            <div class="bar primary" style="height:37%;opacity:0.6"></div>
+            <div class="bar-label">Tráfego<br><span style="font-size:9px;color:var(--text-tertiary)">Abril 14d</span></div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-val">R$793</div>
+            <div class="bar secondary" style="height:100%"></div>
+            <div class="bar-label">Conv.<br><span style="font-size:9px;color:var(--text-tertiary)">Março</span></div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-val">R$230</div>
+            <div class="bar secondary" style="height:29%;opacity:0.6"></div>
+            <div class="bar-label">Conv.<br><span style="font-size:9px;color:var(--text-tertiary)">Abril 14d</span></div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-val">R$17</div>
+            <div class="bar" style="height:4%;background:linear-gradient(180deg,var(--orange),#FFB84D)"></div>
+            <div class="bar-label">RMK<br><span style="font-size:9px;color:var(--text-tertiary)">Abril</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Analysis -->
+    <h3 style="font-size:18px;font-weight:600;margin-bottom:16px;" class="fade-in">Análise Parcial de Abril</h3>
+    <div class="insight-grid fade-in delay-1">
+      <div class="insight-card">
+        <h4>📈 Eficiência Melhorada</h4>
+        <p>O destaque de abril é a queda no custo por conversão WhatsApp: de R$ 13,00 em março para R$ 9,57 na campanha principal. Isso representa uma redução de 26% no custo de aquisição de leads. A campanha de remarketing de produtos (lançada no dia 14/04) já entregou 1 conversão com CPC de apenas R$ 0,88, sinalizando alto potencial.</p>
+      </div>
+      <div class="insight-card">
+        <h4>🔄 Remarketing Implementado</h4>
+        <p>Conforme planejado no relatório de março, iniciamos a estratégia de remarketing. Duas campanhas foram ativadas: uma de remarketing geral (Uberlândia) que rodou com R$ 13,85 e foi pausada para otimização, e a de remarketing de produtos que acabou de ser lançada com resultados iniciais promissores.</p>
+      </div>
+      <div class="insight-card">
+        <h4>👥 Base de Audiência</h4>
+        <p>A campanha de tráfego manteve o mesmo CPV de R$ 0,34, mostrando consistência. O alcance de 22 mil em 14 dias projeta um resultado superior ao de março se mantivermos o ritmo. A frequência está em 1,17, que é ideal para topo de funil sem saturar a audiência.</p>
+      </div>
+      <div class="insight-card">
+        <h4>🎯 Observações e Direcionamento</h4>
+        <p>A projeção indica uma leve queda no volume total de conversões Wpp (53 vs 61), porém o custo unitário está significativamente menor. Na segunda metade do mês, o foco será escalar a campanha de remarketing de produtos e monitorar se a tendência de custo se mantém.</p>
+      </div>
+    </div>
+
+  </section>
+</div>
+
+<!-- ═══════════════ MARKET STUDY ═══════════════ -->
+<div id="page-study" class="page">
+  <section class="section" style="padding-top:120px;">
+    <div class="section-label fade-in">Inteligência de Mercado</div>
+    <h2 class="section-title fade-in delay-1">Estudo de Mercado</h2>
+    <p class="section-sub fade-in delay-2">Análise estratégica do segmento de neuromodulação em Uberlândia e benchmarks do setor de saúde no Meta Ads.</p>
+
+    <!-- Market Overview -->
+    <div class="kpi-grid fade-in delay-2">
+      <div class="kpi-card blue">
+        <div class="kpi-label">Mercado de Neuromodulação BR</div>
+        <div class="kpi-value">Crescimento</div>
+        <div class="kpi-sub">Segmento em expansão acelerada no Brasil, impulsionado por TMS e tDCS</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-label">Uberlândia (Triângulo Mineiro)</div>
+        <div class="kpi-value">+700 mil hab.</div>
+        <div class="kpi-sub">Região com demanda crescente e poucos players especializados</div>
+      </div>
+      <div class="kpi-card purple">
+        <div class="kpi-label">Posicionamento SOMA</div>
+        <div class="kpi-value">Pioneira</div>
+        <div class="kpi-sub">Primeira clínica especializada em neuromodulação na região</div>
+      </div>
+      <div class="kpi-card orange">
+        <div class="kpi-label">Concorrência Direta</div>
+        <div class="kpi-value">Baixa</div>
+        <div class="kpi-sub">Poucos concorrentes com tráfego pago ativo na região</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Benchmarks -->
+    <h3 style="font-size:18px;font-weight:600;margin-bottom:8px;" class="fade-in">Benchmarks: Saúde no Meta Ads</h3>
+    <p style="font-size:13px;color:var(--text-secondary);margin-bottom:24px;" class="fade-in">Comparativo da SOMA com médias do setor de saúde e bem-estar em campanhas Meta (Brasil).</p>
+
+    <div class="table-wrap fade-in delay-1">
+      <table>
+        <thead>
+          <tr>
+            <th>Métrica</th>
+            <th>SOMA (Março)</th>
+            <th>Média Setor Saúde</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>CPM (Tráfego)</td>
+            <td style="font-weight:600;">R$ 14,20</td>
+            <td>R$ 18,00 ~ R$ 30,00</td>
+            <td><span class="kpi-badge up">Abaixo da média ✓</span></td>
+          </tr>
+          <tr>
+            <td>CPM (Conversão)</td>
+            <td style="font-weight:600;">R$ 28,23</td>
+            <td>R$ 25,00 ~ R$ 45,00</td>
+            <td><span class="kpi-badge up">Na faixa ideal ✓</span></td>
+          </tr>
+          <tr>
+            <td>CTR (Tráfego)</td>
+            <td style="font-weight:600;">4,30%</td>
+            <td>1,50% ~ 2,50%</td>
+            <td><span class="kpi-badge up">Muito acima ✓</span></td>
+          </tr>
+          <tr>
+            <td>CTR (Conversão)</td>
+            <td style="font-weight:600;">0,90%</td>
+            <td>0,80% ~ 1,50%</td>
+            <td><span class="kpi-badge neutral">Na média</span></td>
+          </tr>
+          <tr>
+            <td>CPC (link)</td>
+            <td style="font-weight:600;">R$ 0,33</td>
+            <td>R$ 1,00 ~ R$ 3,00</td>
+            <td><span class="kpi-badge up">Muito abaixo ✓</span></td>
+          </tr>
+          <tr>
+            <td>Custo por Lead (Wpp)</td>
+            <td style="font-weight:600;">R$ 13,00</td>
+            <td>R$ 15,00 ~ R$ 40,00</td>
+            <td><span class="kpi-badge up">Abaixo da média ✓</span></td>
+          </tr>
+          <tr>
+            <td>Frequência Tráfego</td>
+            <td style="font-weight:600;">1,26</td>
+            <td>1,50 ~ 2,50</td>
+            <td><span class="kpi-badge up">Sem saturação ✓</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- SWOT Style Analysis -->
+    <h3 style="font-size:18px;font-weight:600;margin-bottom:16px;" class="fade-in">Análise Estratégica</h3>
+    <div class="kpi-grid fade-in delay-1" style="grid-template-columns: repeat(2, 1fr);">
+      <div class="insight-card" style="border-left:3px solid var(--green);">
+        <h4 style="color:var(--green);">Forças</h4>
+        <p>Posicionamento único como pioneira em neuromodulação na região. Perfil de Instagram com conteúdo educativo consolidado (609 posts, +5.600 seguidores). CPC e CPM consistentemente abaixo da média do setor, indicando boa aceitação dos criativos pelo público.</p>
+      </div>
+      <div class="insight-card" style="border-left:3px solid var(--accent);">
+        <h4 style="color:var(--accent);">Oportunidades</h4>
+        <p>Mercado de neuromodulação em crescimento no Brasil com pouca concorrência digital na região. Possibilidade de expandir para campanhas de conteúdo educativo (vídeos sobre depressão, fibromialgia, etc.) que geram autoridade e reduzem custo de conversão. Base de remarketing crescendo mês a mês.</p>
+      </div>
+      <div class="insight-card" style="border-left:3px solid var(--orange);">
+        <h4 style="color:var(--orange);">Pontos de Atenção</h4>
+        <p>O orçamento atual (cerca de R$ 1.200/mês) limita o volume de conversões. Campanhas de conversão com CTR de 0,90% têm espaço para melhora com novos criativos. A dependência do WhatsApp como canal de conversão exige que o atendimento na clínica seja ágil para não perder leads.</p>
+      </div>
+      <div class="insight-card" style="border-left:3px solid var(--purple);">
+        <h4 style="color:var(--purple);">Direcionamento Estratégico</h4>
+        <p>Recomendação de manter a estrutura de funil atual (tráfego para perfil + conversão Wpp) e adicionar uma camada intermediária de remarketing. Em médio prazo, avaliar campanha de geração de leads via formulário para captar dados de contato e nutrir via automação. O ticket alto dos procedimentos justifica um investimento maior em ads.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Audience Insights -->
+    <h3 style="font-size:18px;font-weight:600;margin-bottom:8px;" class="fade-in">Perfil de Audiência e Segmentação</h3>
+    <p style="font-size:13px;color:var(--text-secondary);margin-bottom:24px;" class="fade-in">Análise do público-alvo e oportunidades de segmentação para as campanhas.</p>
+
+    <div class="comparison-row fade-in delay-1">
+      <div class="card">
+        <h4 style="font-size:14px;font-weight:600;margin-bottom:16px;">Públicos em Potencial</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Condição</th><th>Público Estimado (região)</th><th>Prioridade</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Depressão / Ansiedade</td><td>Alto volume</td><td><span class="kpi-badge up">Alta</span></td></tr>
+              <tr><td>Dor Crônica</td><td>Médio-alto</td><td><span class="kpi-badge up">Alta</span></td></tr>
+              <tr><td>Fibromialgia</td><td>Médio (nicho)</td><td><span class="kpi-badge neutral">Média</span></td></tr>
+              <tr><td>Reabilitação pós-AVC</td><td>Específico</td><td><span class="kpi-badge neutral">Média</span></td></tr>
+              <tr><td>Parkinson</td><td>Específico</td><td><span class="kpi-badge neutral">Média</span></td></tr>
+              <tr><td>Trauma Craniano</td><td>Específico (nicho)</td><td><span class="kpi-badge down">Exploratória</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4 style="font-size:14px;font-weight:600;margin-bottom:16px;">Funil de Conversão Atual</h4>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px;">
+          <div style="background:var(--accent);color:#fff;padding:16px 20px;border-radius:var(--radius-xs);text-align:center;">
+            <div style="font-size:22px;font-weight:700;">46.509</div>
+            <div style="font-size:11px;opacity:0.85;margin-top:2px;">ALCANCE (Março)</div>
+          </div>
+          <div style="text-align:center;font-size:10px;color:var(--text-tertiary);">▼ 3,83% visitou o perfil</div>
+          <div style="background:var(--purple);color:#fff;padding:14px 20px;border-radius:var(--radius-xs);text-align:center;width:75%;margin:0 auto;">
+            <div style="font-size:20px;font-weight:700;">1.778</div>
+            <div style="font-size:11px;opacity:0.85;margin-top:2px;">VISITAS AO PERFIL</div>
+          </div>
+          <div style="text-align:center;font-size:10px;color:var(--text-tertiary);">▼ 3,43% iniciou conversa</div>
+          <div style="background:var(--green);color:#fff;padding:14px 20px;border-radius:var(--radius-xs);text-align:center;width:50%;margin:0 auto;">
+            <div style="font-size:20px;font-weight:700;">61</div>
+            <div style="font-size:11px;opacity:0.85;margin-top:2px;">CONVERSÕES WHATSAPP</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Recomendações Finais -->
+    <h3 style="font-size:18px;font-weight:600;margin-bottom:16px;" class="fade-in">Recomendações Estratégicas</h3>
+    <div class="insight-grid fade-in delay-1">
+      <div class="insight-card">
+        <h4>1. Escalar o Remarketing</h4>
+        <p>A campanha de remarketing de produtos lançada em 14/04 já mostrou um CPC de R$ 0,88 (o menor de todas as campanhas). Com a base de remarketing acumulada de mais de 46 mil pessoas, essa estratégia tende a reduzir ainda mais o custo por conversão nas próximas semanas.</p>
+      </div>
+      <div class="insight-card">
+        <h4>2. Criativos por Condição</h4>
+        <p>Testar criativos específicos para cada condição (depressão, dor crônica, fibromialgia) pode aumentar o CTR da campanha de conversão. Quanto mais personalizado o anúncio, maior a chance de conexão com quem está buscando tratamento.</p>
+      </div>
+      <div class="insight-card">
+        <h4>3. Avaliação de Orçamento</h4>
+        <p>Com um custo por conversa de R$ 9,57 em abril (caindo de R$ 13,00 em março), um aumento de orçamento traria mais leads qualificados sem necessariamente aumentar o custo unitário. O algoritmo do Meta já saiu da fase de aprendizado e está otimizando bem.</p>
+      </div>
+    </div>
+
+  </section>
+</div>
+
+<footer>
+  <p>Relatório preparado por Rudson · Gestão de Tráfego & Estratégia Digital</p>
+  <p style="margin-top:4px;">SOMA Neuromodulação · Uberlândia, MG · Abril 2026</p>
+</footer>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Re-trigger animations
+  document.querySelectorAll('#page-' + id + ' .fade-in').forEach(el => {
+    el.style.animation = 'none';
+    el.offsetHeight;
+    el.style.animation = '';
+  });
+}
+</script>
+
+</body>
+</html>
